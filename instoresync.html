@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstoreSync — Connected In-Store Media Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --charcoal: #2A2A2A;
+      --orange:   #E8821A;
+      --orange-light: #F49432;
+      --white:    #FFFFFF;
+      --off-white:#F7F7F5;
+      --light:    #EFEFED;
+      --mid:      #6B6B6B;
+      --rule:     #E0E0DC;
+      --font:     'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 60px;
+    }
+    .nav-logo img { height: 32px; width: auto; display: block; }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; color: var(--mid);
+      text-decoration: none; transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-cta {
+      font-size: 0.82rem; font-weight: 700;
+      background: var(--orange); color: var(--white);
+      padding: 0.5rem 1.2rem; text-decoration: none;
+      border-radius: 4px; transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--orange-light); }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--charcoal);
+      padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; right: 0; top: 0; bottom: 0; width: 48%;
+      background: url('img-pharmacy.jpeg') center/cover no-repeat;
+      opacity: 0.22;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 1.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 24px; height: 2px; background: var(--orange);
+    }
+    h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 800; line-height: 1.04;
+      letter-spacing: -0.03em; color: var(--white);
+      max-width: 780px; margin-bottom: 1.6rem;
+    }
+    h1 span { color: var(--orange); }
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 300; color: #ADADAD;
+      max-width: 520px; line-height: 1.75; margin-bottom: 2.8rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-orange {
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em;
+      background: var(--orange); color: var(--white);
+      padding: 0.8rem 1.7rem; border-radius: 4px;
+      text-decoration: none; transition: background 0.15s;
+    }
+    .btn-orange:hover { background: var(--orange-light); }
+    .btn-ghost {
+      font-size: 0.82rem; font-weight: 600; color: #888;
+      text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.15s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost::after { content: '↓'; }
+
+    /* ─── SECTION WRAPPER ─── */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
+
+    .section-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--orange);
+      display: flex; align-items: center; gap: 0.55rem;
+      margin-bottom: 1.4rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 20px; height: 2px; background: var(--orange);
+    }
+    .section-label.dark-label { color: rgba(255,255,255,0.5); }
+    .section-label.dark-label::before { background: var(--orange); }
+
+    h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+      font-weight: 800; letter-spacing: -0.025em;
+      line-height: 1.1; color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+    h2.on-dark { color: var(--white); }
+    .section-desc { font-size: 1rem; color: var(--mid); line-height: 1.7; max-width: 560px; }
+    .section-desc.on-dark { color: #ADADAD; }
+
+    /* ─── STAT BAR ─── */
+    .stat-bar {
+      background: var(--orange);
+      padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: rgba(0,0,0,0.12);
+    }
+    .stat-item {
+      background: var(--orange);
+      padding: 1.4rem 2rem; text-align: center;
+    }
+    .stat-num {
+      display: block; font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.04em;
+      color: var(--white); line-height: 1; margin-bottom: 0.35rem;
+    }
+    .stat-desc {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.04em; color: rgba(255,255,255,0.75);
+    }
+
+    /* ─── PROBLEM ─── */
+    .problem-section {
+      padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+      background: var(--off-white);
+    }
+    .two-col {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem 5rem; align-items: start;
+    }
+    .question-list { list-style: none; margin-top: 0.5rem; }
+    .question-list li {
+      border-bottom: 1px solid var(--rule);
+      padding: 0.9rem 0;
+      font-size: 0.92rem; color: var(--mid);
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .question-list li:first-child { border-top: 1px solid var(--rule); }
+    .q-bullet {
+      flex-shrink: 0; width: 22px; height: 22px;
+      border-radius: 50%; background: var(--orange);
+      color: var(--white); font-size: 0.62rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── PLATFORM IMAGES ─── */
+    .platform-visual {
+      background: var(--charcoal);
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .visual-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px; background: #1A1A1A;
+      margin-top: 3rem; border: 2px solid #1A1A1A;
+    }
+    .visual-cell {
+      position: relative; overflow: hidden;
+      background: #111;
+    }
+    .visual-cell img {
+      width: 100%; height: 300px; object-fit: cover; display: block;
+      transition: transform 0.4s ease;
+    }
+    .visual-cell:hover img { transform: scale(1.03); }
+    .visual-cell-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+      padding: 1.8rem 1.4rem 1rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--white);
+      letter-spacing: 0.03em;
+    }
+    .visual-cell-caption .vc-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 0.25rem; display: block;
+    }
+
+    /* ─── CAPABILITIES ─── */
+    .capabilities {
+      padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+      background: var(--white);
+    }
+    .caps-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem 5rem; align-items: end; margin-bottom: 3.5rem;
+    }
+    .caps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .cap-card {
+      background: var(--white); padding: 2rem 1.8rem;
+      transition: background 0.15s;
+    }
+    .cap-card:hover { background: var(--off-white); }
+    .cap-icon {
+      width: 36px; height: 36px; background: var(--orange);
+      border-radius: 6px; margin-bottom: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .cap-title {
+      font-size: 0.95rem; font-weight: 700; color: var(--charcoal);
+      margin-bottom: 0.4rem; letter-spacing: -0.01em;
+    }
+    .cap-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+
+    /* ─── DASHBOARD SCREENSHOT ─── */
+    .dashboard-section {
+      background: var(--off-white);
+      padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .dashboard-wrap {
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 3rem 4rem; align-items: center;
+    }
+    .dashboard-screenshot {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    }
+    .dashboard-screenshot img { width: 100%; display: block; }
+    .dash-points { list-style: none; margin-top: 1.8rem; }
+    .dash-points li {
+      display: flex; gap: 0.8rem;
+      padding: 0.75rem 0; border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem; color: var(--mid); line-height: 1.5;
+    }
+    .dash-points li:last-child { border-bottom: none; }
+    .dash-arrow { color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* ─── STAKEHOLDERS ─── */
+    .stakeholders {
+      background: var(--charcoal);
+      padding: clamp(5rem, 9vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .stakeholders-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; margin-top: 3rem;
+      border: 1px solid #333;
+    }
+    .stakeholder {
+      padding: 2.5rem 2rem; border-right: 1px solid #333;
+    }
+    .stakeholder:last-child { border-right: none; }
+    .s-tag {
+      display: inline-block; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: var(--orange); color: var(--white);
+      padding: 0.2rem 0.6rem; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .s-title {
+      font-size: 1.1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.7rem; letter-spacing: -0.01em; line-height: 1.25;
+    }
+    .s-body { font-size: 0.85rem; color: #888; line-height: 1.65; margin-bottom: 1.2rem; }
+    .s-outcome {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--orange); text-transform: uppercase;
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--orange);
+      padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+      text-align: center;
+    }
+    .cta-inner { max-width: 640px; margin: 0 auto; }
+    .cta-section h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--white); line-height: 1.08; margin-bottom: 1rem;
+    }
+    .cta-section p {
+      font-size: 1rem; color: rgba(255,255,255,0.8);
+      line-height: 1.7; margin-bottom: 2.2rem;
+    }
+    .btn-white {
+      display: inline-block; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.04em; background: var(--white);
+      color: var(--orange); padding: 0.9rem 2.2rem;
+      border-radius: 4px; text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal); border-top: 1px solid #333;
+      padding: 1.8rem clamp(1.5rem, 5vw, 4rem);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-logo img { height: 26px; width: auto; filter: brightness(0) invert(1); opacity: 0.85; }
+    .footer-note {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #555;
+    }
+
+    /* ─── DIVIDERS ─── */
+    hr { border: none; border-top: 1px solid var(--rule); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      .two-col,
+      .caps-header,
+      .dashboard-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .visual-grid { grid-template-columns: 1fr; }
+      .caps-grid { grid-template-columns: 1fr 1fr; }
+      .stakeholders-grid { grid-template-columns: 1fr; }
+      .stakeholder { border-right: none; border-bottom: 1px solid #333; }
+      .stakeholder:last-child { border-bottom: none; }
+      .stats-inner { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      .caps-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="instoresync-logo.png" alt="InstoreSync" />
+  </a>
+  <div class="nav-links">
+    <a href="#platform">Platform</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#for-who">Who It's For</a>
+  </div>
+  <a class="nav-cta" href="#contact">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Connected In-Store Media Platform</p>
+    <h1>Pharmacy video.<br>Trackable signage.<br><span>Verified execution.</span></h1>
+    <p class="hero-sub">InstoreSync connects in-store media, content management, field execution, and campaign verification into one platform — built specifically for retail environments.</p>
+    <div class="hero-actions">
+      <a class="btn-orange" href="#contact">Talk to Our Team</a>
+      <a class="btn-ghost" href="#platform">See the Platform</a>
+    </div>
+  </div>
+</div>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num">64%</span>
+      <span class="stat-desc">of CPG execs predict higher retail media spend this year</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">43%</span>
+      <span class="stat-desc">say in-store/omnichannel is a top-3 factor when choosing RMNs</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">97%</span>
+      <span class="stat-desc">would invest more in retail media networks that are interoperable</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem-section">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <p class="section-label">The Problem</p>
+        <h2>In-store media has changed. Measurement hasn't.</h2>
+        <p class="section-desc" style="margin-top:1rem;">Brands spend heavily to win attention at the shelf, in the pharmacy, and throughout the store — then struggle to answer the most basic questions about what actually ran, where, and when.</p>
+        <p class="section-desc" style="margin-top:1rem;">InstoreSync was built to close that gap. We combine in-store media, content management, field execution, and verification into one platform designed for real retail complexity.</p>
+      </div>
+      <div>
+        <ul class="question-list">
+          <li><span class="q-bullet">?</span> Did the signage actually get installed?</li>
+          <li><span class="q-bullet">?</span> Did the video run at the right locations?</li>
+          <li><span class="q-bullet">?</span> Which stores were live during the campaign?</li>
+          <li><span class="q-bullet">?</span> Was execution on time and on brief?</li>
+          <li><span class="q-bullet">?</span> What proof do we have it performed?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLATFORM VISUALS -->
+<div class="platform-visual" id="platform">
+  <div class="wrap">
+    <p class="section-label dark-label">In-Store Media</p>
+    <h2 class="on-dark">The most valuable attention zones in retail — now measurable.</h2>
+  </div>
+  <div class="wrap" style="margin-top:0;">
+    <div class="visual-grid">
+      <div class="visual-cell">
+        <img src="img-pharmacy.jpeg" alt="Pharmacy queue signage" />
+        <div class="visual-cell-caption">
+          <span class="vc-label">Pharmacy Video</span>
+          Customers waiting for prescriptions and consultations — highly engaged, already thinking about health.
+        </div>
+      </div>
+      <div class="visual-cell">
+        <img src="img-counter.jpeg" alt="Pharmacy counter" />
+        <div class="visual-cell-caption">
+          <span class="vc-label">Point-of-Care Screens</span>
+          Reach patients at the moment of highest intent — at the dispensary counter.
+        </div>
+      </div>
+      <div class="visual-cell">
+        <img src="img-signage.png" alt="In-store signage stand" style="object-position: top;" />
+        <div class="visual-cell-caption">
+          <span class="vc-label">Trackable Signage</span>
+          In-store signage tracked from placement to proof — with field verification and compliance reporting built in.
+        </div>
+      </div>
+      <div class="visual-cell">
+        <img src="img-display.png" alt="In-store display unit with screen" style="object-fit: contain; background:#f5f5f5;" />
+        <div class="visual-cell-caption">
+          <span class="vc-label">Digital Display Units</span>
+          Connected screens at the endcap, aisle, and pharmacy floor — managed remotely, verified automatically.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<div class="capabilities" id="capabilities">
+  <div class="wrap">
+    <div class="caps-header">
+      <div>
+        <p class="section-label">Platform Features</p>
+        <h2>Every stage of the campaign lifecycle. One command center.</h2>
+      </div>
+      <p class="section-desc">Multiple brands, retailers, store groups, media types, and approval paths — managed without the operational clutter. Role-based access means each stakeholder sees exactly what matters to them.</p>
+    </div>
+    <div class="caps-grid">
+      <div class="cap-card">
+        <div class="cap-icon">📁</div>
+        <div class="cap-title">Content Management</div>
+        <p class="cap-desc">Upload, organize, approve, schedule, and deploy video and image content across retail screens and locations.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🖥</div>
+        <div class="cap-title">Screen Fleet Management</div>
+        <p class="cap-desc">Monitor screen status, uptime, storage, firmware, and playback health across every location in real time.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">📅</div>
+        <div class="cap-title">Playlist Scheduling</div>
+        <p class="cap-desc">Schedule campaigns by date, time, retailer, geography, store group, or promotional window.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">✅</div>
+        <div class="cap-title">Approval Workflow</div>
+        <p class="cap-desc">Structured review process for brands, retailers, and managers — nothing goes live without sign-off.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">📍</div>
+        <div class="cap-title">Location Management</div>
+        <p class="cap-desc">Organize campaigns by retailer, region, banner, store, department, or individual screen.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">📸</div>
+        <div class="cap-title">Execution Verification</div>
+        <p class="cap-desc">Field confirmation, photo proof, and compliance reporting tied to every campaign and location.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">📊</div>
+        <div class="cap-title">Reporting Dashboard</div>
+        <p class="cap-desc">Live status, campaign completion, delivery confirmation, and execution performance in one view.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">🔐</div>
+        <div class="cap-title">Role-Based Access</div>
+        <p class="cap-desc">Brand-specific controls, campaign permissions, and location hierarchies — each stakeholder sees what matters.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-icon">⚡</div>
+        <div class="cap-title">Remote Deployment</div>
+        <p class="cap-desc">Push approved content to screens across store networks instantly — no on-site visits required.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD SCREENSHOT -->
+<div class="dashboard-section">
+  <div class="wrap">
+    <div class="dashboard-wrap">
+      <div>
+        <p class="section-label">Live Platform</p>
+        <h2>A real working platform — not a prototype.</h2>
+        <p class="section-desc" style="margin-top:0.8rem;">InstoreSync is live in market, actively managing shopper marketing campaigns across multiple brands and retailers. The platform tracks every order, program, brand, user, and market date in one place.</p>
+        <ul class="dash-points">
+          <li><span class="dash-arrow">→</span> Active, Pending, Complete, Rejected, and Cancelled campaign states tracked in real time</li>
+          <li><span class="dash-arrow">→</span> Revenue by campaign reporting with full program history</li>
+          <li><span class="dash-arrow">→</span> Brand-level, user-level, and retailer-level visibility</li>
+          <li><span class="dash-arrow">→</span> Built with direct input from a $6B retailer over two years</li>
+        </ul>
+      </div>
+      <div>
+        <div class="dashboard-screenshot">
+          <img src="img-dashboard.png" alt="InstoreSync campaign dashboard" />
+        </div>
+        <div class="dashboard-screenshot" style="margin-top:1rem;">
+          <img src="img-reports.png" alt="InstoreSync revenue by campaign report" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAKEHOLDERS -->
+<div class="stakeholders" id="for-who">
+  <div class="wrap">
+    <p class="section-label dark-label">Who It's For</p>
+    <h2 class="on-dark">Built for every stakeholder in the store.</h2>
+  </div>
+  <div class="wrap" style="margin-top:3rem; padding-top:0;">
+    <div class="stakeholders-grid">
+      <div class="stakeholder">
+        <span class="s-tag">For Brands</span>
+        <div class="s-title">Accountability at the shelf.</div>
+        <p class="s-body">Launch campaigns, manage approvals, coordinate signage and screen content, and receive proof that your message reached the retail environment — with campaign-level reporting you can actually act on.</p>
+        <div class="s-outcome">Better planning. Better visibility. Better proof.</div>
+      </div>
+      <div class="stakeholder">
+        <span class="s-tag">For Retailers</span>
+        <div class="s-title">Turn store traffic into managed media revenue.</div>
+        <p class="s-body">Support pharmacy video, retail media campaigns, shopper education, vendor-funded programs, and store-level execution reporting. More control, new revenue streams, less operational burden.</p>
+        <div class="s-outcome">More control. More revenue. Less friction.</div>
+      </div>
+      <div class="stakeholder">
+        <span class="s-tag">For Field Teams</span>
+        <div class="s-title">Know what, where, and when.</div>
+        <p class="s-body">Campaign instructions, location assignments, proof-of-placement, and compliance reporting all connect to one system. No more email chains or manual check-ins.</p>
+        <div class="s-outcome">Clearer execution. Faster confirmation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-inner">
+    <h2>Bring digital accountability to physical retail.</h2>
+    <p>Talk to the InstoreSync team about pharmacy video, trackable signage, and verified retail execution for your network.</p>
+    <a class="btn-white" href="mailto:hello@instoresync.com">Contact Us</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="instoresync-logo.png" alt="InstoreSync" />
+  </div>
+  <span class="footer-note">In-Store Media, Synchronized.</span>
+</footer>
+
+</body>
+</html>
